@@ -8,14 +8,14 @@ import {
 
 export class RandomNumber implements INodeType {
     description: INodeTypeDescription = {
-        displayName: 'Random Number Trigger',
+        displayName: 'Random Number',
         name: 'randomNumber',
         icon: 'file:dice.svg',
         group: ['transform'],
         version: 1,
         description: 'Starts the workflow by generating a random number from Random.org',
         defaults: {
-            name: 'Random Number Trigger',
+            name: 'Random Number',
         },
         inputs: ["main"],
         outputs: ["main"],
