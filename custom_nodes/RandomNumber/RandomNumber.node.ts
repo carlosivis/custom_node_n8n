@@ -6,6 +6,8 @@ import {
 	type INodeTypeDescription,
 } from 'n8n-workflow';
 
+const RANDOM_ORG_BASE_URL = 'https://www.random.org/integers/';
+
 export class RandomNumber implements INodeType {
     description: INodeTypeDescription = {
         displayName: 'Random Number',
@@ -47,7 +49,7 @@ export class RandomNumber implements INodeType {
         const min = this.getNodeParameter('min', 0) as number;
         const max = this.getNodeParameter('max', 0) as number;
 
-        const url = `https://www.random.org/integers/?num=1&min=${min}&max=${max}&col=1&base=10&format=plain&rnd=new`;
+        const url = `${RANDOM_ORG_BASE_URL}?num=1&min=${min}&max=${max}&col=1&base=10&format=plain&rnd=new`;
 
          try {
         const response = await this.helpers.httpRequest({
