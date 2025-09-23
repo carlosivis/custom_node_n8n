@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Bem-vindo! Este é um nó customizado para o [n8n](https://n8n.io/) que gera um número inteiro aleatório dentro de um intervalo que você define.
+Bem-vindo! Este é um nó customizado para o [n8n](https://n8n.io/) que gera um número inteiro aleatório dentro de um intervalo que você define. O projeto foi criado com base no [n8n-nodes-starter](https://github.com/n8n-io/n8n-nodes-starter)
 
 📌 **Exemplo Rápido:** Se você configurar `min` como `5` e `max` como `10`, o nó retornará um número aleatório entre 5 e 10 (incluindo ambos).
 
