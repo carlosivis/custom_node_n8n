@@ -1,14 +1,14 @@
-import {
-    INodeType,
-    INodeTypeDescription,
-    INodeExecutionData,
-		IExecuteFunctions,
+import type {
+	IExecuteFunctions,
+	INodeExecutionData,
+	INodeType,
+	INodeTypeDescription,
 } from 'n8n-workflow';
 
-export class Random implements INodeType {
+export class RandomNumber implements INodeType {
     description: INodeTypeDescription = {
-        displayName: 'Random Generator',
-        name: 'random',
+        displayName: 'Random Number',
+        name: 'randomNumber',
         icon: 'file:dice.svg',
         group: ['transform'],
         version: 1,
@@ -16,8 +16,9 @@ export class Random implements INodeType {
         defaults: {
             name: 'Random Number',
         },
-        inputs: ['main'],
-        outputs: ['main'],
+        inputs: ["main"],
+        outputs: ["main"],
+				usableAsTool: true,
         properties: [
             {
                 displayName: 'Minimum Value',
