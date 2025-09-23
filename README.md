@@ -1,102 +1,128 @@
-🎲 n8n Custom Node - Random Number
+# 🎲 n8n Custom Node - Random Number
 
-Este projeto é um nó customizado para o n8n
- que gera um número aleatório entre dois valores inteiros (mínimo e máximo, inclusivos).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-📌 Exemplo: Se você passar min = 5 e max = 10, o nó retornará um número aleatório entre 5 e 10 (incluindo ambos).
+Bem-vindo! Este é um nó customizado para o [n8n](https://n8n.io/) que gera um número inteiro aleatório dentro de um intervalo que você define.
 
-🚀 Como funciona
+📌 **Exemplo Rápido:** Se você configurar `min` como `5` e `max` como `10`, o nó retornará um número aleatório entre 5 e 10 (incluindo ambos).
 
-Entrada: dois parâmetros obrigatórios:
+---
 
-min → valor mínimo (inteiro)
+## ✨ Funcionalidades
 
-max → valor máximo (inteiro)
+*   Gera um número inteiro aleatório.
+*   Permite definir um valor **mínimo** e **máximo**.
+*   O intervalo é **inclusivo**, ou seja, os valores mínimo e máximo podem ser sorteados.
 
-Saída:
+---
 
+## 🚀 Como Usar
+
+### Parâmetros de Entrada
+
+O nó espera dois parâmetros obrigatórios:
+
+*   `min`: O menor valor inteiro possível para o sorteio.
+*   `max`: O maior valor inteiro possível para o sorteio.
+
+### Exemplo de Saída
+
+O resultado será um objeto JSON com a chave `randomNumber`:
+
+```json
 {
   "randomNumber": 7
 }
+```
 
-⚙️ Instalação
-Pré-requisitos
+### Exemplo no Workflow
 
-Node.js
+1.  No seu workflow n8n, adicione o nó **Random Number**.
+2.  Configure os campos de entrada. Por exemplo:
+    *   `min`: 1
+    *   `max`: 100
+3.  Conecte-o ao próximo nó do seu fluxo.
 
-Docker
+O resultado será algo como:
 
-Docker Compose
-
-n8n
-
-Instalar dependências
-npm install
-
-▶️ Executando Localmente com Docker
-
-Subir containers:
-
-docker-compose up --build -d
-
-
-Acesse o n8n em: http://localhost:5678
-
-Parar containers:
-
-docker-compose down
-
-🛠️ Configuração do Ambiente
-
-As principais variáveis de ambiente no docker-compose.yml:
-
-DB_TYPE=postgresdb
-
-DB_POSTGRESDB_HOST=postgres
-
-DB_POSTGRESDB_PORT=5432
-
-DB_POSTGRESDB_DATABASE=n8n
-
-DB_POSTGRESDB_USER=n8n
-
-DB_POSTGRESDB_PASSWORD=n8n
-
-N8N_CUSTOM_EXTENSIONS=/home/node/.n8n/custom
-
-O volume:
-
-./:/home/node/.n8n/custom
-
-
-permite que o n8n carregue o seu nó customizado automaticamente.
-
-🧪 Testes
-
-Verificar erros:
-
-npm run lint
-
-
-Corrigir automaticamente:
-
-npm run lintfix
-
-📸 Exemplo no Workflow
-
-Dentro do n8n, adicione o nó Random Number e configure os campos:
-
-min = 1
-
-max = 100
-
-Conecte-o ao próximo nó do fluxo.
-Resultado esperado:
-
+```json
 {
   "randomNumber": 42
 }
+```
 
-📜 Licença
+---
 
-Este projeto está sob a licença MIT.
+## ⚙️ Instalação e Desenvolvimento
+
+Siga os passos abaixo para instalar e rodar o projeto localmente.
+
+### Pré-requisitos
+
+*   Node.js
+*   Docker
+*   Docker Compose
+*   Uma instância do n8n
+
+### Passos de Instalação
+
+1.  **Clone o repositório:**
+    ```bash
+    git clone <URL_DO_SEU_REPOSITORIO>
+    cd <NOME_DA_PASTA>
+    ```
+
+2.  **Instale as dependências:**
+    ```bash
+    npm install
+    ```
+
+### Executando Localmente com Docker
+
+1.  **Suba os containers:**
+    Este comando irá construir e iniciar o n8n com o seu nó customizado.
+    ```bash
+    docker-compose up --build -d
+    ```
+
+2.  **Acesse o n8n:**
+    Abra seu navegador e acesse http://localhost:5678.
+
+3.  **Pare os containers:**
+    Para parar a execução, use:
+    ```bash
+    docker-compose down
+    ```
+
+### Configuração do Ambiente
+
+O arquivo `docker-compose.yml` é configurado para que o n8n carregue automaticamente os nós customizados. A linha mais importante é a definição do volume:
+
+```yaml
+volumes:
+  - ./:/home/node/.n8n/custom
+```
+
+Isso mapeia o diretório atual do projeto para a pasta de extensões customizadas do n8n dentro do container.
+
+---
+
+## 🧪 Testes e Qualidade de Código
+
+Para garantir a qualidade do código, utilizamos o ESLint.
+
+*   **Verificar erros de lint:**
+    ```bash
+    npm run lint
+    ```
+
+*   **Corrigir erros automaticamente:**
+    ```bash
+    npm run lintfix
+    ```
+
+---
+
+## 📜 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE.md para mais detalhes.
