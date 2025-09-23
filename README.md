@@ -68,13 +68,18 @@ Siga os passos abaixo para instalar e rodar o projeto localmente.
 
 1.  **Clone o repositório:**
     ```bash
-    git clone <URL_DO_SEU_REPOSITORIO>
-    cd <NOME_DA_PASTA>
+    git clone https://github.com/carlosivis/custom_node_n8n
+    cd custom_node_n8n
     ```
 
 2.  **Instale as dependências:**
     ```bash
     npm install
+    ```
+
+3.  **Build:**
+    ```bash
+    npm run build
     ```
 
 ### Executando Localmente com Docker
