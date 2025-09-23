@@ -1,20 +1,21 @@
-import type {
-	IExecuteFunctions,
-	INodeExecutionData,
-	INodeType,
-	INodeTypeDescription,
+import {
+	ApplicationError,
+	type IExecuteFunctions,
+	type INodeExecutionData,
+	type INodeType,
+	type INodeTypeDescription,
 } from 'n8n-workflow';
 
 export class RandomNumber implements INodeType {
     description: INodeTypeDescription = {
-        displayName: 'Random Number',
+        displayName: 'Random Number Trigger',
         name: 'randomNumber',
         icon: 'file:dice.svg',
         group: ['transform'],
         version: 1,
-        description: 'Generates a true random number using the Random.org API',
+        description: 'Starts the workflow by generating a random number from Random.org',
         defaults: {
-            name: 'Random Number',
+            name: 'Random Number Trigger',
         },
         inputs: ["main"],
         outputs: ["main"],
@@ -55,7 +56,12 @@ export class RandomNumber implements INodeType {
             json: false,
         });
 
-        const randomNumber = parseInt(response as string, 10);
+        const responseText = response as string;
+        const randomNumber = parseInt(responseText, 10);
+
+        if (isNaN(randomNumber)) {
+            throw new ApplicationError(`Random.org API Error: ${responseText}`);
+        }
 
         const result = {
             json: {
@@ -66,13 +72,14 @@ export class RandomNumber implements INodeType {
         };
         returnData.push(result);
 
-    } catch (error) {
-        if (this.continueOnFail()) {
-            returnData.push({ json: { error: error.message }, error: error });
-        } else {
-            throw new Error(`Failed to get random number from Random.org: ${error.message}`);
-        }
-    }
+		} catch (error) {
+
+			if (this.continueOnFail()) {
+				returnData.push({ json: { error: (error as Error).message } });
+			} else {
+				throw error;
+			}
+		}
 
     return [this.helpers.returnJsonArray(returnData)];
 	}

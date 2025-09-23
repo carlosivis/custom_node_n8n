@@ -20,10 +20,10 @@
 		"sourceMap": true,
 		"skipLibCheck": true,
 		"outDir": "./dist/",
+		"rootDir": "./",
 	},
 	"include": [
-		"credentials/**/*",
-		"nodes/**/*",
+		"custom_nodes/RandomNumber/RandomNumber.node.ts",
 		"nodes/**/*.json",
 		"package.json",
 	],

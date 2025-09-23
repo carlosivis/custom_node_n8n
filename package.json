@@ -1,19 +1,10 @@
 {
-  "name": "custom_node_n8n",
-  "version": "0.1.0",
-  "description": "",
+  "name": "n8n-nodes-randomnumber",
+  "version": "1.0.0",
+  "description": "Node customizado para n8n que gera números aleatórios.",
+  "main": "dist/index.js",
   "keywords": [
-    "n8n-community-node-package"
-  ],
-
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/<...>/n8n-nodes-<...>.git"
-  },
-  "engines": {
-    "node": ">=22.0.0"
-  },
-  "main": "index.js",
+  "n8n-community-node-package"],
   "scripts": {
     "build": "npx rimraf dist && tsc && gulp build:icons",
     "dev": "tsc --watch",
@@ -22,6 +13,16 @@
     "lintfix": "eslint nodes credentials package.json --fix",
     "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
   },
+   "license": "MIT",
+  "author": {
+    "name": "Carlos Ivis",
+    "email": "carlosivis1@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carlosivis/custom_node_n8n.git"
+  },
+  "homepage": "https://github.com/carlosivis/custom_node_n8n",
   "files": [
     "dist"
   ],
@@ -29,8 +30,8 @@
     "n8nNodesApiVersion": 1,
     "credentials": [],
     "nodes": [
-      "dist/nodes/**/*.js"
-    ]
+    "dist/custom_nodes/RandomNumber/RandomNumber.node.js"
+  ]
   },
   "devDependencies": {
     "@typescript-eslint/parser": "~8.32.0",
@@ -38,9 +39,7 @@
     "eslint-plugin-n8n-nodes-base": "^1.16.3",
     "gulp": "^5.0.0",
     "prettier": "^3.5.3",
-    "typescript": "^5.8.2"
-  },
-  "peerDependencies": {
+    "typescript": "^5.8.2",
     "n8n-workflow": "*"
   }
 }

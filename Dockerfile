@@ -2,6 +2,6 @@ FROM n8nio/n8n:latest
 
 USER root
 
-RUN mkdir /data && chown node:node /data
+COPY ./custom_nodes /home/node/.n8n/custom
 
 USER node
