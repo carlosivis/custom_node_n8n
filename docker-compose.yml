@@ -32,7 +32,7 @@ services:
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       - N8N_RUNNERS_ENABLED=true
 
-      - N8N_CUSTOM_EXTENSIONS=/home/node/.n8n/custom/node_modules/custom_nodes
+      - N8N_CUSTOM_EXTENSIONS=/home/node/.n8n/custom
       - NODE_FUNCTION_ALLOW_BUILTIN=*
       - NODE_FUNCTION_ALLOW_EXTERNAL=*
 
@@ -40,8 +40,7 @@ services:
       - "5678:5678"
     volumes:
       - n8n_data:/home/node/.n8n
-      - ./:/home/node/custom_nodes
-      - ./custom_nodes:/home/node/.n8n/custom/node_modules/custom_nodes
+      - ./:/home/node/.n8n/custom
 
 volumes:
   n8n_postgres_data:
