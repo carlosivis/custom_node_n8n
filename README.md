@@ -37,7 +37,7 @@ O resultado será um objeto JSON com a chave `randomNumber`:
 
 ### Exemplo no Workflow
 
-1.  No seu workflow n8n, adicione o nó **Random Number**.
+1.  No seu workflow n8n, adicione o nó **Random**.
 2.  Configure os campos de entrada. Por exemplo:
     *   `min`: 1
     *   `max`: 100
@@ -57,12 +57,12 @@ O resultado será algo como:
 
 Siga os passos abaixo para instalar e rodar o projeto localmente.
 
-### Pré-requisitos
+### Pré-requisitos Adicionais
+*   [Node.js](https://nodejs.org/pt) (versão 22 ou superior)
 
-*   Node.js
-*   Docker
-*   Docker Compose
-*   Uma instância do n8n
+*   [npm](https://docs.npmjs.com/) (geralmente vem com o Node.js)
+
+*   [Docker Compose](https://docs.docker.com/compose/install/)
 
 ### Passos de Instalação
 

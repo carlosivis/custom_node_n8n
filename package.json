@@ -5,13 +5,15 @@
   "main": "dist/index.js",
   "keywords": [
   "n8n-community-node-package"],
+  "engines": {
+    "node": ">=22.0.0"},
   "scripts": {
     "build": "npx rimraf dist && tsc && gulp build:icons",
     "dev": "tsc --watch",
-    "format": "prettier nodes credentials --write",
-    "lint": "eslint nodes credentials package.json",
-    "lintfix": "eslint nodes credentials package.json --fix",
-    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
+    "format": "prettier custom_nodes --write",
+    "lint": "eslint custom_nodes package.json",
+    "lintfix": "eslint custom_nodes package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js custom_nodes package.json"
   },
    "license": "MIT",
   "author": {

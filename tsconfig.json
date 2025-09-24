@@ -1,8 +1,8 @@
 {
 	"compilerOptions": {
 		"strict": true,
-		"module": "node16",
-		"moduleResolution": "node16",
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
 		"target": "es2019",
 		"lib": ["es2019", "es2020", "es2022.error"],
 		"removeComments": true,
@@ -23,8 +23,9 @@
 		"rootDir": "./",
 	},
 	"include": [
-		"custom_nodes/RandomNumber/RandomNumber.node.ts",
+		"custom_nodes/RandomNumber/*.ts",
 		"nodes/**/*.json",
 		"package.json",
+		"tsconfig.json",
 	],
 }
